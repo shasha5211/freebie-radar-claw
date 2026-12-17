@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freebie Radar Claw · Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0b0b0f; color: #f3ead8;
+         font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+         -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+         padding: 30px 18px 54px; position: relative; overflow-x: hidden; }
+  /* ambient colour field the glass refracts */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(560px 380px at 88% -6%, rgba(255,150,40,.42), transparent 65%),
+      radial-gradient(520px 420px at -8% 34%, rgba(255,80,90,.26), transparent 65%),
+      radial-gradient(640px 460px at 72% 108%, rgba(40,170,190,.24), transparent 65%),
+      radial-gradient(420px 320px at 30% 62%, rgba(255,190,70,.16), transparent 65%),
+      #0b0b0f; }
+  .glass { background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.13);
+    backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 18px 44px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif; font-size: 27px; letter-spacing: .02em; }
+  .brand i { color: #ffb340; font-style: normal; }
+  .plus { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); border-radius: 50%;
+           display: grid; place-items: center; font-size: 24px; color: #f3ead8; }
+  .date { font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif; font-size: 25px; letter-spacing: .04em; margin: 26px 0 14px; }
+  .date small { color: #a89a7d; font-size: 15px; font-family: inherit; margin-left: 10px; }
+  /* paper ticket hero */
+  .ticket { background: linear-gradient(135deg, #f6f0e2, #e9e0cb); color: #17150f;
+             border-radius: 6px; padding: 26px 30px; display: grid;
+             grid-template-columns: 1.15fr .85fr; gap: 26px; position: relative;
+             clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px),
+                                calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px); }
+  .ticket .label { font-size: 15px; letter-spacing: .28em; color: #4c4638; }
+  .ticket .big { font-family: Georgia, "Songti SC", serif; font-size: 78px; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .ticket .big small { font-size: 26px; color: #6b6250; }
+  .ticket .note { border-top: 1px solid #b9ae94; padding-top: 12px; color: #4c4638; font-size: 15px; }
+  .ticket .side { border-left: 1px dashed #a99e83; padding-left: 24px; }
+  .ticket .side .when { text-align: right; color: #4c4638; font-size: 15px; margin-bottom: 18px; }
+  .fbar { height: 13px; background: #8f8672; margin: 10px 0; }
+  .fbar.amber { background: #ffb340; } .fbar.dark { background: #55503f; }
+  .fbar span { float: right; transform: translateY(-2px); font-size: 13px; color: #4c4638; }
+  /* agent trace */
+  .trace { margin: 26px 0 6px; }
+  .trace .think { color: #a89a7d; font-size: 14px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; margin-bottom: 12px; }
+  .step { background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.13); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); border-radius: 16px;
+           padding: 15px 18px; display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+  .step .ok { color: #7ee2a0; font-size: 19px; }
+  .step b { display: block; font-size: 16px; font-weight: 600; }
+  .step small { color: #a89a7d; font-size: 14px; }
+  .step .tag { margin-left: auto; font-size: 13px; font-family: ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; padding: 3px 10px; border-radius: 8px; flex-shrink: 0; }
+  .tag.g { background: #7ee2a022; color: #7ee2a0; } .tag.r { background: #ff6b6b22; color: #ff9d9d; }
+  h2 { font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif; font-size: 27px; letter-spacing: .05em; font-weight: 500; margin: 32px 0 6px; }
+  h2 small { float: right; font-family: inherit; font-size: 15px; color: #a89a7d; padding-top: 8px; }
+  .row { display: flex; align-items: center; gap: 16px; padding: 17px 4px;
+          border-bottom: 1px solid #262633; text-decoration: none; color: inherit; }
+  .row:hover .row-main b { color: #ffb340; }
+  .rank { color: #8a7f68; width: 18px; text-align: center; font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+  .disc { width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
+           background: radial-gradient(circle at 32% 28%, #fff8ea, #d8cdb2);
+           color: #17150f; display: grid; place-items: center; font-size: 23px; }
+  .row-main { flex: 1; min-width: 0; }
+  .row-main b { display: block; font-size: 17px; font-weight: 650; letter-spacing: .01em; white-space: nowrap;
+                 overflow: hidden; text-overflow: ellipsis; transition: color .15s; }
+  .row-main small { color: #a89a7d; font-size: 14px; }
+  .score { font-family: Georgia, serif; font-size: 25px; font-variant-numeric: tabular-nums; color: #ffb340; }
+  .budget { border: 1px solid rgba(255,255,255,.13); border-radius: 22px; padding: 19px 21px; margin-top: 24px; background: rgba(255,255,255,.055); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); box-shadow: 0 18px 44px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.14); }
+  .budget .line { display: flex; justify-content: space-between; font-size: 16px; }
+  .budget .track { height: 7px; background: #2c2c3a; border-radius: 99px; margin: 15px 0 12px; overflow: hidden; }
+  .budget .fill { height: 100%; width: 69%; background: #ffb340; border-radius: 99px; }
+  .budget small { color: #a89a7d; display: flex; justify-content: space-between; font-size: 14px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; padding: 8px 19px; backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .panel li { list-style: none; display: flex; justify-content: space-between; gap: 14px;
+               padding: 12px 0; border-bottom: 1px solid #23232f; font-size: 14px; }
+  .panel li:last-child { border: 0; }
+  .panel em { color: #ff9d9d; font-style: normal; text-align: right; max-width: 44%; flex-shrink: 0; }
+  .panel b { color: #ffb340; }
+  .rules { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .rules span { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 99px; padding: 8px 15px; font-size: 14px; }
+  .yes { color: #7ee2a0; } .no { color: #ff9d9d; }
+  footer { color: #6f6450; text-align: center; font-size: 13px; margin-top: 38px; }
+  @media (max-width: 720px) { .ticket, .cols { grid-template-columns: 1fr; }
+    .ticket .side { border-left: 0; border-top: 1px dashed #a99e83; padding: 18px 0 0; }
+    .ticket .big { font-size: 56px; } }
+</style></head><body><div class="wrap">
+  <div class="top"><div class="brand">////// Freebie Radar <i>Claw</i></div><div class="plus">+</div></div>
+  <div class="date">Today's radar<small>Daily 12:22 scan · digest to Telegram · silent when nothing is new</small></div>
+
+  <section class="ticket">
+    <div>
+      <div class="label">CLAIMABLE TODAY</div>
+      <div class="big">138<small> / 200  items</small></div>
+      <div class="note">Top 8 announced · 49 borderline held for agent review</div>
+    </div>
+    <div class="side">
+      <div class="when">December 2026</div>
+      <div class="fbar dark" style="width:92%"></div>
+      <div class="fbar" style="width:76%"></div>
+      <div class="fbar" style="width:58%"></div>
+      <div class="fbar amber" style="width:34%"></div>
+    </div>
+  </section>
+
+  <section class="trace">
+    <div class="think">● Agent run · OpenClaw cron 12:22 ›</div>
+    <div class="step"><span class="ok">✓</span><div><b>Scan candidate pool</b><small>aggregator feed · 200 items</small></div><span class="tag g">done</span></div>
+    <div class="step"><span class="ok">✓</span><div><b>Hard rule filter</b><small>card required / physical shipping / resold accounts / carpools / bulk registration</small></div><span class="tag r">-13</span></div>
+    <div class="step"><span class="ok">✓</span><div><b>Borderline review + dedupe</b><small>49 held back · state memory prevents repeats</small></div><span class="tag g">+8 new</span></div>
+  </section>
+
+  <h2>Today's picks<small>ranked by score · titles verbatim from source · tap to claim</small></h2>
+  
+    <a class="row" href="https://linux.do/t/topic/3369068" target="_blank" rel="noreferrer">
+      <span class="rank">1</span>
+      <span class="disc">✦</span>
+      <span class="row-main"><b>【近期大羊毛】免费薅DS4.1F1214、STEP-5、Kimi-k3、qwen4-max 等大模型</b>
+        <small>AI credits · truly free · claim online</small></span>
+      <span class="score">114</span>
+    </a>
+
+    <a class="row" href="https://www.leiphone.com/category/industrynews/LaXTY414FNBasGsY.html" target="_blank" rel="noreferrer">
+      <span class="rank">2</span>
+      <span class="disc">✦</span>
+      <span class="row-main"><b>API限时免费！模思智能升级全双工实时交互系统MOSS-Live 1.1</b>
+        <small>AI credits · truly free · claim online</small></span>
+      <span class="score">114</span>
+    </a>
+
+    <a class="row" href="https://linux.do/t/topic/3365918" target="_blank" rel="noreferrer">
+      <span class="rank">3</span>
+      <span class="disc">✦</span>
+      <span class="row-main"><b>云知声 U Plan 免费档每周 2500 积分</b>
+        <small>AI credits · truly free · claim online</small></span>
+      <span class="score">114</span>
+    </a>
+
+    <a class="row" href="https://www.nodeloc.com/t/122519" target="_blank" rel="noreferrer">
+      <span class="rank">4</span>
+      <span class="disc">✦</span>
+      <span class="row-main"><b>国模免费deepseek、glm、千问、Kimi 之类的，新平台羊毛</b>
+        <small>AI credits · truly free · claim online</small></span>
+      <span class="score">110</span>
+    </a>
+
+    <a class="row" href="https://linux.do/t/topic/3363418" target="_blank" rel="noreferrer">
+      <span class="rank">5</span>
+      <span class="disc">✦</span>
+      <span class="row-main"><b>（十七公益）15号Free生图GPT</b>
+        <small>AI credits · truly free · claim online</small></span>
+      <span class="score">110</span>
+    </a>
+
+    <a class="row" href="https://t.me/s/nodeseekc/1081892" target="_blank" rel="noreferrer">
+      <span class="rank">6</span>
+      <span class="disc">▦</span>
+      <span class="row-main"><b>【雷云】oneman运营日志，累计送出100台左右免费机器，首日用户注册931人</b>
+        <small>VPS / hosting · truly free · claim online</small></span>
+      <span class="score">108</span>
+    </a>
+
+    <a class="row" href="https://www.nodeseek.com/post-1132531-1" target="_blank" rel="noreferrer">
+      <span class="rank">7</span>
+      <span class="disc">▦</span>
+      <span class="row-main"><b>免费获取一年vps</b>
+        <small>VPS / hosting · truly free · claim online</small></span>
+      <span class="score">108</span>
+    </a>
+
+    <a class="row" href="https://post.smzdm.com/p/a3mrlv85" target="_blank" rel="noreferrer">
+      <span class="rank">8</span>
+      <span class="disc">✦</span>
+      <span class="row-main"><b>科大讯飞白送的AI临时工：每天5000积分能薅，但3个坑先看清</b>
+        <small>AI credits · truly free · claim online</small></span>
+      <span class="score">106</span>
+    </a>
+
+  <div class="budget">
+    <div class="line"><span>Claimable rate</span><span>138 / 200 · 69%</span></div>
+    <div class="track"><div class="fill"></div></div>
+    <small><span>Re-run verified: 0 new — silence is a feature</span><span>Read-only scan · claiming stays human</span></small>
+  </div>
+
+  <div class="cols">
+    <div><h2>Borderline pile</h2><div class="panel"><ul><li><span>送两muse号玩一玩 原文 → Base64URL → 表情码(已送出)</span><em>score 37 below announce threshold</em></li>
+<li><span>【北京移动】免费业务 ＆ 流量业务（贴吧主信息转发）</span><em>lottery: claim path unclear</em></li>
+<li><span>速薅，gpt team 送 500刀积分(Codex可用)</span><em>obtain=promo: check whether it converts to paid</em></li>
+<li><span>阿里云-云工开物学生 300 元代金券</span><em>eligibility-gated (student/teacher proof)</em></li>
+<li><span>(抽奖)牛马云 2c2g 0.79$/月 10块钱买的摸完了 半小时9.30开奖</span><em>lottery: claim path unclear</em></li>
+<li><span>【抽奖】送一个 PikPak 会员账号（到 2027-01-16）</span><em>lottery: claim path unclear</em></li></ul></div></div>
+    <div><h2>Hard rejects</h2><div class="panel"><ul><li><span>needs a credit/debit card</span><b>×5</b></li>
+<li><span>category=offline is outside the claimable set</span><b>×4</b></li>
+<li><span>resold accounts / credits shop</span><b>×1</b></li>
+<li><span>category=carpool is outside the claimable set</span><b>×1</b></li>
+<li><span>category=trade is outside the claimable set</span><b>×1</b></li>
+<li><span>category=goods is outside the claimable set</span><b>×1</b></li></ul></div></div>
+  </div>
+
+  <h2>Claim rules</h2>
+  <div class="rules">
+    <span class="yes">✓ Truly free</span><span class="yes">✓ Claim online</span>
+    <span class="yes">✓ No card required</span><span class="yes">✓ Claimable from home</span>
+    <span class="no">✕ Card verification</span><span class="no">✕ Physical shipping / overseas address</span>
+    <span class="no">✕ Resold accounts / credit shops</span><span class="no">✕ Carpools</span>
+    <span class="no">✕ Bulk registration</span>
+  </div>
+  <nav class="glass" style="position:sticky;bottom:16px;margin:34px auto 0;max-width:520px;border-radius:999px;display:flex;justify-content:space-around;padding:13px 10px;font-size:15px">
+    <span style="color:#ffb340">Radar</span><span>Picks</span><span>Borderline</span><span>Rules</span></nav>
+  <footer>Freebie Radar Claw · OpenClaw Challenge: Round 2 · Workshop Wonders</footer>
+</div></body></html>

@@ -1,0 +1,135 @@
+[
+  {
+    "ai_quality": 5,
+    "category": "ai",
+    "id": 1,
+    "kind": "freebie",
+    "obtain": "free",
+    "source_id": "fixture",
+    "summary": "注册即得，线上直接领取，无需信用卡。",
+    "title": "ExampleAI 送 1000 万免费 Token 额度，免绑卡，国内可领",
+    "url": "https://example.com/ai-credits"
+  },
+  {
+    "ai_quality": 4,
+    "category": "domain",
+    "id": 2,
+    "kind": "freebie",
+    "obtain": "free",
+    "source_id": "fixture",
+    "summary": "Free domain for one year, no card required.",
+    "title": "免费域名一年，线上注册直接绑定",
+    "url": "https://example.com/domain"
+  },
+  {
+    "ai_quality": 4,
+    "category": "vps",
+    "id": 3,
+    "kind": "freebie",
+    "obtain": "conditional",
+    "source_id": "fixture",
+    "summary": "Free tier VPS, claim online with an email account, no card needed.",
+    "title": "云服务器免费档：2 核 4G，线上开通",
+    "url": "https://example.com/vps"
+  },
+  {
+    "ai_quality": 3,
+    "category": "game",
+    "id": 4,
+    "kind": "freebie",
+    "obtain": "free",
+    "source_id": "fixture",
+    "summary": "Free game, claim in the store this week.",
+    "title": "Epic 本周免费游戏入库",
+    "url": "https://example.com/game"
+  },
+  {
+    "ai_quality": 4,
+    "category": "ai",
+    "id": 5,
+    "kind": "freebie",
+    "obtain": "trial",
+    "source_id": "fixture",
+    "summary": "Credit card required to start the trial.",
+    "title": "免费试用 30 天，需要绑定信用卡验证",
+    "url": "https://example.com/card"
+  },
+  {
+    "ai_quality": 5,
+    "category": "hardware",
+    "id": 6,
+    "kind": "freebie",
+    "obtain": "lottery",
+    "source_id": "fixture",
+    "summary": "Physical prize, shipping address required.",
+    "title": "抽奖送显卡，实物邮寄，需海外地址",
+    "url": "https://example.com/gpu"
+  },
+  {
+    "ai_quality": 2,
+    "category": "ai",
+    "id": 7,
+    "kind": "deal",
+    "obtain": "paid",
+    "source_id": "fixture",
+    "summary": "账号出售，批量注册现货。",
+    "title": "Claude 成品号出售，量大从优",
+    "url": "https://example.com/shop"
+  },
+  {
+    "ai_quality": 3,
+    "category": "carpool",
+    "id": 8,
+    "kind": "deal",
+    "obtain": "paid",
+    "source_id": "fixture",
+    "summary": "拼车，共享账号。",
+    "title": "ChatGPT Plus 拼车合租，月付上车",
+    "url": "https://example.com/carpool"
+  },
+  {
+    "ai_quality": 3,
+    "category": "software",
+    "id": 9,
+    "kind": "deal",
+    "obtain": "paid",
+    "price": 49,
+    "source_id": "fixture",
+    "summary": "Paid deal, 50% off this week.",
+    "title": "某软件限时特价 5 折",
+    "url": "https://example.com/deal"
+  },
+  {
+    "ai_quality": 3,
+    "category": "tech",
+    "id": 10,
+    "kind": "news",
+    "obtain": "paid",
+    "source_id": "fixture",
+    "summary": "Industry news roundup.",
+    "title": "新模型发布，性能提升 20%",
+    "url": "https://example.com/news"
+  },
+  {
+    "ai_quality": 3,
+    "category": "software",
+    "id": 11,
+    "kind": "freebie",
+    "obtain": "trial",
+    "source_id": "fixture",
+    "summary": "Trial converts to a paid plan automatically.",
+    "title": "免费试用企业版，到期自动续费",
+    "url": "https://example.com/trial"
+  },
+  {
+    "ai_quality": 5,
+    "category": "ai",
+    "id": 12,
+    "kind": "freebie",
+    "obtain": "free",
+    "source_id": "fixture-2",
+    "summary": "同一福利的第二个来源报道。",
+    "title": "ExampleAI 送 1000 万免费 Token 额度，免绑卡，国内可领",
+    "url": "https://example.com/ai-credits"
+  }
+]
